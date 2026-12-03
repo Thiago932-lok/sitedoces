@@ -185,7 +185,7 @@ const SEED_PRODUCTS = [
     category: 'bolo-quadrado',
     tag: null,
     img: 'assets/img/novas/almofadinha.jpg',
-    sizes: [{ id: 'unico', name: '15 × 9 × 10 cm', price: 20 }],
+    sizes: [{ id: 'unico', name: '15 × 9 × 10 cm', price: 25 }],
     flavors: [
       { id: 'cafezudo', name: 'Cafezudo', detail: 'Bolo de café com muito recheio' },
       { id: 'cenoure', name: 'Cenourê', detail: 'Bolo de cenoura com muito recheio' },
@@ -211,7 +211,7 @@ const SEED_PRODUCTS = [
 
 // Sempre que mudar o cardápio acima, mude esta versão: o catálogo é recarregado
 // no próximo início do servidor (os pedidos já feitos são mantidos).
-const MENU_VERSION = '2026-12-03-cardapio-v8';
+const MENU_VERSION = '2026-12-03-cardapio-v9';
 db.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)');
 const savedVersion = db.prepare("SELECT value FROM meta WHERE key = 'menu_version'").get();
 if (!savedVersion || savedVersion.value !== MENU_VERSION) {
