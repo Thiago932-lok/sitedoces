@@ -200,7 +200,7 @@ const SEED_PRODUCTS = [
     category: 'fatia',
     tag: null,
     img: 'assets/img/novas/fatia-de-afeto.jpg',
-    sizes: [{ id: 'unico', name: '15 × 10 × 4 cm', price: 20 }],
+    sizes: [{ id: 'unico', name: '15 × 10 × 4 cm', price: 25 }],
     flavors: [
       { id: 'doce-contraste', name: 'Doce Contraste', detail: 'maracujá + chocolate' },
       { id: 'suspiro-rose', name: 'Suspiro Rosé', detail: 'chantininho + geleia de morango' },
