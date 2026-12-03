@@ -39,14 +39,14 @@ const DEFAULT_CONFIG = {
   hours: 'Entregas e retiradas aos sábados',
   freeShippingAbove: 120,
   orderInfo: {
-    leadTime: 'Faça seu pedido até quarta-feira para receber no sábado.', // <-- confirme o texto
+    leadTime: 'Faça seu pedido até sábado, às 9h, para receber no mesmo dia.', // <-- confirme o texto
     deliveryDay: 'Sábado',
     deliveryWeekday: 6, // 0 = domingo ... 6 = sábado
-    leadDays: 3, // pedido até quarta (3 dias antes) vale para o sábado da mesma semana
+    cutoff: '09:00', // horário limite de sábado: pedidos até esse horário valem para o próprio sábado
     pickupFrom: '12:00',
   },
   schedule: {
-    headline: 'Pedidos feitos até quarta-feira são entregues no sábado.',
+    headline: 'Pedidos feitos até sábado às 9h são entregues no mesmo dia.',
     pickupFrom: '12:00',
     times: DELIVERY_AREAS.map((a) => ({ time: `${a.name} · a partir ${a.time}`, order: a.minOrder })),
   },
@@ -468,17 +468,24 @@ function formatPhone(digits) {
   return digits;
 }
 
-// Próxima data de entrega: o primeiro sábado com pelo menos `leadDays` dias de antecedência.
+// Data da entrega: o próximo sábado. Pedidos feitos de domingo até sábado no horário
+// limite (cutoff, 09:00) valem para o sábado; depois do horário limite, vão para o
+// sábado seguinte.
 function nextDeliveryDate(createdIso) {
   const info = config.orderInfo || {};
   const weekday = Number.isInteger(info.deliveryWeekday) ? info.deliveryWeekday : 6;
-  const lead = Number.isInteger(info.leadDays) ? info.leadDays : 3;
+  const [ch, cm] = String(info.cutoff || '09:00').split(':').map(Number);
+  const cutoffMinutes = (ch || 0) * 60 + (cm || 0);
+  const created = new Date(createdIso);
   const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })
-    .format(new Date(createdIso));
+    .format(created);
+  const [hh, mi] = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .format(created).split(':').map(Number);
   const [y, m, d] = ymd.split('-').map(Number);
   const base = new Date(Date.UTC(y, m - 1, d));
   let diff = (weekday - base.getUTCDay() + 7) % 7;
-  if (diff < lead) diff += 7;
+  // No próprio sábado, vale até o horário limite; depois vai para o sábado seguinte.
+  if (diff === 0 && hh * 60 + mi > cutoffMinutes) diff = 7;
   base.setUTCDate(base.getUTCDate() + diff);
   const dd = String(base.getUTCDate()).padStart(2, '0');
   const mm = String(base.getUTCMonth() + 1).padStart(2, '0');
