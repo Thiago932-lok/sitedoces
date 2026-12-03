@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const { exec } = require('child_process');
 const { DatabaseSync } = require('node:sqlite');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3001;
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
 const CONFIG_PATH = path.join(DATA_DIR, 'config.json');
@@ -24,9 +24,9 @@ const AUTO_OPEN = !process.argv.includes('--no-open');
 /* ====================== Configuração da loja ====================== */
 
 const DELIVERY_AREAS = [
-  { name: 'Zona Leste', fee: 15, minOrder: 50, time: '14:00' },
-  { name: 'Zona Sul', fee: 10, minOrder: 30, time: '16:00' },
-  { name: 'Timon', fee: 7, minOrder: 30, time: '17:00' },
+  { name: 'Zona Leste', fee: 10, minOrder: 50, time: '14:00' },
+  { name: 'Zona Sul', fee: 7, minOrder: 30, time: '16:00' },
+  { name: 'Timon', fee: 5, minOrder: 30, time: '17:00' },
 ];
 
 const DEFAULT_CONFIG = {
@@ -77,7 +77,9 @@ let config = loadConfig();
 
 function saveConfig() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2));
+  // A senha vem da variável de ambiente e não é gravada no arquivo.
+  const { adminPassword, ...toSave } = config;
+  fs.writeFileSync(CONFIG_PATH, JSON.stringify(toSave, null, 2));
 }
 
 /* ====================== Banco de dados ====================== */
@@ -209,7 +211,7 @@ const SEED_PRODUCTS = [
 
 // Sempre que mudar o cardápio acima, mude esta versão: o catálogo é recarregado
 // no próximo início do servidor (os pedidos já feitos são mantidos).
-const MENU_VERSION = '2026-12-03-cardapio-v7';
+const MENU_VERSION = '2026-12-03-cardapio-v8';
 db.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)');
 const savedVersion = db.prepare("SELECT value FROM meta WHERE key = 'menu_version'").get();
 if (!savedVersion || savedVersion.value !== MENU_VERSION) {
@@ -663,6 +665,36 @@ async function handleApi(req, res, url) {
     if (!isAuthed(req)) return json(res, 401, { error: 'Não autorizado.' });
     tokens.delete(getAuthToken(req));
     return json(res, 200, { ok: true });
+  }
+
+  // Configuração da loja (admin)
+  if (route === '/api/admin/config' && method === 'GET') {
+    if (!isAuthed(req)) {
+      return json(res, 200, { configured: Boolean(config.adminPassword), authenticated: false });
+    }
+    const { adminPassword, ...safe } = config;
+    return json(res, 200, { configured: true, authenticated: true, ...safe });
+  }
+
+  if (route === '/api/admin/config' && (method === 'PUT' || method === 'PATCH')) {
+    if (!isAuthed(req)) return json(res, 401, { error: 'Não autorizado.' });
+    let body;
+    try {
+      body = await readBody(req);
+    } catch {
+      return json(res, 400, { error: 'Requisição inválida.' });
+    }
+    const EDITABLE = [
+      'storeName', 'slogan', 'whatsapp', 'instagram', 'email', 'address', 'hours',
+      'freeShippingAbove', 'orderInfo', 'schedule', 'deliveryAreas', 'coupons', 'extras', 'payments',
+    ];
+    for (const key of EDITABLE) {
+      if (body[key] !== undefined) config[key] = body[key];
+    }
+    if (body.whatsapp !== undefined) config.whatsapp = onlyDigits(body.whatsapp);
+    saveConfig();
+    const { adminPassword, ...safe } = config;
+    return json(res, 200, { ok: true, config: safe });
   }
 
   // Pedidos (admin)
