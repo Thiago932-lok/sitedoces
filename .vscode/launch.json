@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "NM Doceria - loja",
+      "program": "${workspaceFolder}/server.js",
+      "env": {
+        "PORT": "3000",
+        "ADMIN_PASSWORD": "${env:ADMIN_PASSWORD}"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}

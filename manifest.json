@@ -1,0 +1,13 @@
+{
+  "name": "NM Doceria — Doce é feito com amor",
+  "short_name": "NM Doceria",
+  "description": "Doceria artesanal com carinho, cor e cuidado. Conheça nossas embalagens e encomende online.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF4F5",
+  "theme_color": "#A20222",
+  "icons": [
+    { "src": "assets/img/logo-nm-doceria-icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

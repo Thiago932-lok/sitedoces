@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NM Doceria — Confeitaria Artesanal | Doce é feito com amor</title>
+  <meta name="description" content="Na NM Doceria, cada doce chega do jeitinho NM: com carinho, cor e cuidado. Conheça nossas embalagens e encomende online.">
+  <meta name="theme-color" content="#A20222">
+
+  <!-- Open Graph (WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NM Doceria">
+  <meta property="og:title" content="NM Doceria — Doce é feito com amor">
+  <meta property="og:description" content="Doceria artesanal com carinho, cor e cuidado. Conheça as embalagens NM e encomende online.">
+  <meta property="og:image" content="assets/img/novas/logo-nmdoces-v2.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NM Doceria — Doce é feito com amor">
+  <meta name="twitter:description" content="Doceria artesanal com carinho, cor e cuidado. Conheça as embalagens NM e encomende online.">
+  <meta name="twitter:image" content="assets/img/novas/logo-nmdoces-v2.png">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/img/logo-nm-doceria-icon.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-nm-doceria-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Dados estruturados: confeitaria -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "NM Doceria",
+    "slogan": "Doce é feito com amor",
+    "description": "Confeitaria artesanal: bolo no pote, bolo quadrado e fatias de bolo sob encomenda.",
+    "image": "assets/img/novas/logo-nmdoces-v2.png",
+    "priceRange": "R$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua das Flores, 123 — Centro",
+      "addressCountry": "BR"
+    },
+    "openingHours": "Sa 12:00-17:00"
+  }
+  </script>
+</head>
+<body>
+
+  <noscript>
+    <div style="background:#52151A;color:#FFF0F2;text-align:center;padding:14px 20px;font-family:sans-serif">
+      Para pedir seus doces na NM Doceria, ative o JavaScript do navegador. Encomendas também pelo WhatsApp.
+    </div>
+  </noscript>
+
+  <a class="skip-link" href="#app">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho (transparente sobre o hero, sólido ao rolar) -->
+  <header class="header header--overlay" id="header">
+    <div class="container header__inner">
+      <a href="#/" class="header__brand" aria-label="NM Doceria — início">
+        <img src="assets/img/novas/logo-nmdoces-v2.png" alt="Logo da NM Doceria" class="header__logo">
+        <span class="header__name">NM Doceria</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#/" class="nav__link" data-nav="/">Início</a>
+        <a href="#/cardapio" class="nav__link" data-nav="/cardapio">Cardápio</a>
+        <a href="#/pedidos" class="nav__link" data-nav="/pedidos">Encomendas</a>
+        <a href="#embalagens" class="nav__link" data-nav="/embalagens">Embalagens</a>
+        <a href="#contato" class="nav__link">Contato</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="header-cart" aria-label="Ver sacola">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="icon-btn__badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo: o hero e as seções abaixo ficam no HTML para o Google e o WhatsApp enxergarem;
+       o app.js preenche apenas os blocos dinâmicos (categorias, mais pedidos, bairros). -->
+  <main id="app" class="app">
+
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="hero__eyebrow">Doceria artesanal</span>
+          <h1 class="hero__title">Doce é feito<br>com <em>amor</em></h1>
+          <p class="hero__text">Cada doce chega do jeitinho NM: com carinho, cor e cuidado. Escolha seus favoritos e encomende online.</p>
+          <div class="hero__cta">
+            <a href="#/cardapio" class="btn btn--light">Peça agora</a>
+            <a href="#como-encomendar" class="btn btn--outline-light">Como encomendar</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img src="assets/img/novas/logo-nmdoces-v2.png" alt="Logo NM Doceria com iniciais caligráficas e fouet" class="hero__logo">
+        </div>
+      </div>
+      <svg class="hero__drip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FFF4F5" d="M0,0 H1440 V12 C1400,12 1388,44 1352,44 C1316,44 1310,20 1266,20 C1222,20 1216,56 1168,56 C1120,56 1112,24 1060,24 C1008,24 1002,46 954,46 C906,46 896,16 840,16 C784,16 778,54 726,54 C674,54 664,26 610,26 C556,26 550,48 500,48 C450,48 442,18 386,18 C330,18 324,52 272,52 C220,52 212,28 160,28 C116,28 104,12 60,12 C30,12 16,12 0,12 Z"/>
+      </svg>
+    </section>
+
+    <div class="container">
+      <div class="cats" id="home-cats"></div>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Mais pedidos</h2>
+          <a class="section__link" href="#/cardapio">Ver cardápio completo →</a>
+        </div>
+        <div class="featured" id="home-featured"></div>
+      </section>
+
+      <section class="section section--blush packaging-section" id="embalagens">
+        <div class="section__head">
+          <div>
+            <span class="section__eyebrow">Carinho em cada detalhe</span>
+            <h2 class="section__title">Embalagens da NM Doceria</h2>
+          </div>
+        </div>
+        <div class="packaging-grid">
+          <article class="packaging-card">
+            <img src="assets/img/embalagens/potes.jpg" alt="Bolo no pote com logo NM e selo circular" loading="lazy">
+            <div class="packaging-card__body">
+              <h3>Bolo no pote</h3>
+              <p>Logo NM na etiqueta e selo circular na tampa, em uma apresentação feita para levar nosso carinho até você.</p>
+            </div>
+          </article>
+          <article class="packaging-card">
+            <img src="assets/img/novas/almofadinha.jpg" alt="Caseirinhos em caixas retangulares abertas, com frase impressa dentro da tampa" loading="lazy">
+            <div class="packaging-card__body">
+              <h3>Caixa do bolo quadrado</h3>
+              <p>Caixa retangular com a marca por fora e uma mensagem especial por dentro da tampa:</p>
+              <blockquote class="packaging-card__quote">“Tem dias que só um bom bolo entende você. Respira, saboreia... o resto espera.”</blockquote>
+            </div>
+          </article>
+          <article class="packaging-card">
+            <img src="assets/img/novas/fatia-de-afeto.jpg" alt="Caixa rosada com luva deslizante aberta, revelando uma fatia especial de bolo" loading="lazy">
+            <div class="packaging-card__body">
+              <h3>Fatia especial</h3>
+              <p>Caixa rosada com logo em destaque, acabamento vermelho NM e a fatia à mostra ao abrir.</p>
+            </div>
+          </article>
+        </div>
+        <p class="reference-note">As imagens são referências visuais de apresentação, não moldes técnicos nem artes finais para impressão. Medidas de embalagens não foram confirmadas e não são apresentadas aqui.</p>
+      </section>
+
+      <section class="section identity-section" id="identidade">
+        <div class="section__head">
+          <div>
+            <span class="section__eyebrow">A marca por trás de cada doce</span>
+            <h2 class="section__title">Identidade visual NM</h2>
+          </div>
+        </div>
+        <div class="identity-grid">
+          <article class="identity-card identity-card--logo">
+            <img class="identity-logo" src="assets/img/novas/logo-nmdoces-v2.png" alt="Logo original NM Doceria, com iniciais caligráficas e fouet integrado" loading="lazy">
+            <h3>Uma marca feita à mão</h3>
+            <p>As iniciais NM e o fouet formam a assinatura da doceria. O logo original mantém seu traço e suas cores.</p>
+          </article>
+          <div class="identity-details">
+            <article class="identity-card">
+              <h3>Cores da NM</h3>
+              <div class="palette-grid">
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#A20222"></span><span>Vermelho NM <code>#A20222</code></span></div>
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#E3121E"></span><span>Vermelho vivo <code>#E3121E</code></span></div>
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#FFF4F5"></span><span>Off-white rosado <code>#FFF4F5</code></span></div>
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#FBD7DB"></span><span>Rosa claro <code>#FBD7DB</code></span></div>
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#FBE0E3"></span><span>Rosa névoa <code>#FBE0E3</code></span></div>
+                <div class="palette-item"><span class="palette-swatch" style="--swatch:#52151A"></span><span>Marrom-vinho <code>#52151A</code></span></div>
+                <div class="palette-item"><span class="palette-swatch palette-swatch--light" style="--swatch:#FFF0F2"></span><span>Texto claro <code>#FFF0F2</code></span></div>
+              </div>
+            </article>
+            <article class="identity-card identity-card--elements">
+              <div>
+                <h3>Formas orgânicas e fouet</h3>
+                <p>Elementos delicados inspirados no traço da marca, usados com leveza para deixar a identidade acolhedora e alegre.</p>
+              </div>
+              <svg class="brand-ornament" viewBox="0 0 180 100" fill="none" aria-hidden="true">
+                <path d="M37 18c-9 5-11 13-7 20 4 8 14 7 19 14 5 8-2 17-11 22-11 6-20 1-19-9 1-8 9-12 17-11 10 1 17 10 26 12 13 3 19-9 22-20 3-10 2-23 13-29 7-4 17-2 19 5 3 8-4 14-13 13-11-2-16-11-25-16-9-5-17-7-27-1Z" fill="currentColor"/>
+                <path d="m111 72 26-31m-26 31 34-23m-34 23 38-13m-38 13 39-2m-39 2 34 10m-34-10 26 21m-26-21 17 29m-17-29 8 33m-8-33-2 34m2-34-12 31m12-31-21 25" stroke="#A20222" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="section" id="como-encomendar">
+      <div class="container">
+        <div class="section__head" style="justify-content:center;text-align:center">
+          <div>
+            <span class="section__eyebrow">Simples assim</span>
+            <h2 class="section__title">Como encomendar</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num">1</span>
+            <h3 class="step-card__title">Escolha seus doces</h3>
+            <p>Navegue pelo cardápio, escolha o sabor e o tamanho e monte sua sacola.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">2</span>
+            <h3 class="step-card__title">Preencha seus dados</h3>
+            <p>Informe seu nome, celular, endereço de entrega (ou retirada) e a forma de pagamento.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">3</span>
+            <h3 class="step-card__title">Envie pelo WhatsApp</h3>
+            <p>O pedido completo, com seus dados e endereço, vai pronto para o nosso WhatsApp. É só enviar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="entrega">
+      <div class="container">
+        <div class="section__head" style="justify-content:center;text-align:center">
+          <div>
+            <span class="section__eyebrow">Como receber</span>
+            <h2 class="section__title">Entrega e retirada</h2>
+          </div>
+        </div>
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <h3 class="delivery-card__title">Entrega na sua região</h3>
+            <p class="delivery-card__text">As entregas acontecem aos sábados ou em dias definidos aqui no site e no instagram. Faça seu pedido. Confira a taxa, o pedido mínimo e o horário da sua região:</p>
+            <div class="chips" id="home-bairros"></div>
+            <table class="delivery-table" style="width:100%;border-collapse:collapse;margin:14px 0;font-size:0.92rem">
+              <thead>
+                <tr style="text-align:left;border-bottom:2px solid #FBD7DB"><th style="padding:6px 4px">Região</th><th style="padding:6px 4px">Taxa</th><th style="padding:6px 4px">Pedido mínimo</th><th style="padding:6px 4px">Entrega</th></tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #FBE0E3"><td style="padding:6px 4px">Zona Leste</td><td style="padding:6px 4px">R$ 15,00</td><td style="padding:6px 4px">R$ 50,00</td><td style="padding:6px 4px">14:00</td></tr>
+                <tr style="border-bottom:1px solid #FBE0E3"><td style="padding:6px 4px">Zona Sul</td><td style="padding:6px 4px">R$ 10,00</td><td style="padding:6px 4px">R$ 30,00</td><td style="padding:6px 4px">16:00</td></tr>
+                <tr><td style="padding:6px 4px">Timon</td><td style="padding:6px 4px">R$ 7,00</td><td style="padding:6px 4px">R$ 30,00</td><td style="padding:6px 4px">17:00</td></tr>
+              </tbody>
+            </table>
+            <p class="delivery-card__note">Pedidos acima de R$ 120,00 ganham entrega grátis.</p>
+          </div>
+          <div class="delivery-card">
+            <h3 class="delivery-card__title">Retirada</h3>
+            <p class="delivery-card__text">Retirada aos sábados, <strong>a partir das 12:00</strong>.</p>
+            <p class="delivery-card__text" data-config-fill="address">Rua Elesbao veloso 3893 -  Planalto Bela vista.</p>
+            <p class="delivery-card__note">Avise pelo WhatsApp quando estiver a caminho que deixamos tudo separado para você.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer" id="contato">
+    <div class="container footer__inner">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <img src="assets/img/novas/logo-nmdoces-v2.png" alt="Logo da NM Doceria" class="footer__logo">
+          <p class="footer__tagline">Doce é feito com amor</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <a href="#/">Início</a>
+          <a href="#/cardapio">Cardápio</a>
+          <a href="#/pedidos">Acompanhar pedido</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contato</h4>
+          <a data-config-href="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-config-href="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a data-config-href="email">E-mail</a>
+        </div>
+        <div class="footer__col">
+          <h4>Endereço e horário</h4>
+          <p data-config-fill="address">Rua Elesbao veloso 3893 - Planalto Bela vista</p>
+          <p data-config-fill="hours">Seg a sáb, 9h às 18h</p>
+          <h4 style="margin-top:18px">Pagamento</h4>
+          <div class="chips chips--footer">
+            <span class="chip">Pix</span>
+            <span class="chip">Cartão na entrega</span>
+            <span class="chip">Dinheiro</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NM Doceria. Todos os direitos reservados.</p>
+        <p class="footer__legal">
+          <a href="privacidade.html">Privacidade</a>
+          <span>·</span>
+          <a href="termos.html">Termos</a>
+          <span>·</span>
+          <a href="portfolio.html">Portfólio</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra flutuante da sacola (estilo iFood) -->
+  <button class="cart-bar" id="cart-bar" aria-label="Ver sacola">
+    <span class="cart-bar__count" id="cart-bar-count">0</span>
+    <span class="cart-bar__label">Ver sacola</span>
+    <span class="cart-bar__total" id="cart-bar-total">R$ 0,00</span>
+  </button>
+
+  <!-- Navegação inferior (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="#/" class="bottom-nav__item" data-nav="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      <span>Início</span>
+    </a>
+    <a href="#/cardapio" class="bottom-nav__item" data-nav="/cardapio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Cardápio</span>
+    </a>
+    <a href="#/pedidos" class="bottom-nav__item" data-nav="/pedidos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span>Encomendas</span>
+    </a>
+    <a href="#contato" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Contato</span>
+    </a>
+  </nav>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="wa-float" data-config-href="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87zm8.42-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  </a>
+
+  <!-- Folha de produto (modal) -->
+  <div class="sheet-overlay" id="sheet-overlay"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="js/whatsapp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
