@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js --no-open"
   },
   "repository": {
     "type": "git",
@@ -18,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/Thiago932-lok/sitedoces/issues"
   },
-  "homepage": "https://github.com/Thiago932-lok/sitedoces#readme"
+  "homepage": "https://github.com/Thiago932-lok/sitedoces#readme",
+  "dependencies": {
+    "mysql2": "^3.26.1"
+  }
 }
